@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: openinference-instrumentation-bedrock
-  version: "0.1.54"
+  version: "0.1.72"
 
 package:
   name: ${{ name|lower }}
@@ -10,7 +10,7 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/${{ name[0] }}/${{ name }}/openinference_instrumentation_bedrock-${{ version }}.tar.gz
-  sha256: 2258882c8987eb0b8fc89d7adc3a246a9abc611b94231d904d6920c52d077ff0
+  sha256: 929b5e3fd8770cccc1c66c9b8fd4a1dcaa5dea5dc2cf146edf71da1b096a4346
 
 build:
   number: 0
