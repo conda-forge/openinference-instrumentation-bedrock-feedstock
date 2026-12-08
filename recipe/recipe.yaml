@@ -1,0 +1,58 @@
+schema_version: 1
+
+context:
+  name: openinference-instrumentation-bedrock
+  version: "0.1.72"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/${{ name[0] }}/${{ name }}/openinference_instrumentation_bedrock-${{ version }}.tar.gz
+  sha256: 929b5e3fd8770cccc1c66c9b8fd4a1dcaa5dea5dc2cf146edf71da1b096a4346
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - hatchling
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - opentelemetry-api
+    - opentelemetry-instrumentation
+    - opentelemetry-semantic-conventions
+    - openinference-instrumentation >=0.1.82
+    - openinference-semantic-conventions >=0.1.46
+    - wrapt
+    - dacite >=1.8.1
+    - botocore
+
+tests:
+  - python:
+      imports:
+        - openinference.instrumentation.bedrock
+      pip_check: true
+      python_version:
+        - '*'
+        - ${{ python_min }}.*
+
+about:
+  summary: OpenInference Bedrock Instrumentation
+  license: Apache-2.0
+  license_file: LICENSE
+  homepage: https://github.com/Arize-ai/openinference
+
+extra:
+  recipe-maintainers:
+    - michaelschiff
+    - mikeldking
+    - RogerHYang
+    - axiomofjoy
+    - anticorrelator
+    - jsmolic
